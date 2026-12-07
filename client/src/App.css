@@ -96,76 +96,127 @@ p {
   background: var(--accent-teal); /* Use new accent color */
 }
 
-/* --- Landing Page Styles (White Background with Black Text/Elements) --- */
+/* Landing hero */
 .landing-section {
+  --hero-accent: #155b56;
+  display: grid;
+  place-items: center;
+  position: relative;
   min-height: 100vh;
   min-height: 100svh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  position: relative;
-  background-color: var(--landing-bg-light); /* White background */
+  background: var(--landing-bg-light);
+  color: var(--landing-text-dark);
 }
 
 .landing-section .vanta-canvas {
-  mask-image: radial-gradient(ellipse 17rem 9rem at center, transparent 52%, black 100%);
+  mask-image: radial-gradient(ellipse min(27rem, 69vw) 16rem at center, transparent 56%, black 100%);
 }
 
 .landing-content {
-  text-align: center;
-  z-index: 2; /* Above Vanta.js */
   position: relative;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  z-index: 2;
+  width: min(100%, 46rem);
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.75rem, 4vw, 2.5rem);
+  padding: clamp(2rem, 7vh, 4.5rem) clamp(1rem, 4vw, 2rem);
+  text-align: center;
+}
+
+.hero-intro {
+  display: grid;
+  gap: clamp(.55rem, 1.6vw, .85rem);
+  justify-items: center;
 }
 
 .landing-logo {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2.65rem, 11vw, 4.25rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  font-weight: 700;
-  color: var(--landing-text-dark); /* Black text on white background */
-  margin-bottom: 0.85rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.7rem, 11.5vw, 5.75rem);
+  line-height: .99;
+  letter-spacing: -.038em;
+  color: inherit;
+  text-wrap: balance;
 }
 
 .landing-tagline {
-  font-family: 'Poppins', sans-serif; /* Consistent with other body text */
-  font-size: 1.1rem;
-  font-weight: 400;
-  color: var(--landing-text-dark);
-  margin-bottom: 2rem;
-  max-width: 500px;
+  max-width: 40ch;
+  color: #4b4b4b;
+  font-size: clamp(1rem, .935rem + .32vw, 1.15rem);
+  text-wrap: balance;
 }
+
+.hero-actions {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  max-width: 100%;
+}
+
+.hero-moods {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .45rem;
+  width: 100%;
+}
+
+.hero-mood {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .42rem;
+  padding: .4rem .7rem;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  background: var(--landing-bg-light);
+  color: var(--landing-text-dark);
+  font-size: .82rem;
+  line-height: 1.2;
+  font-weight: 500;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+
+.hero-mood svg, .enter-btn svg { flex: none; width: 1rem; height: 1rem; }
+.hero-mood svg { color: #515151; }
+.hero-mood:hover { border-color: #383838; background: #f3f3f3; }
+.hero-mood[aria-pressed="true"] {
+  border-color: var(--hero-accent);
+  background: #e7f3f0;
+  color: #124843;
+  font-weight: 600;
+}
+.hero-mood[aria-pressed="true"] svg { color: var(--hero-accent); }
 
 .enter-btn {
   min-height: 48px;
-  background-color: var(--landing-bg-light);
-  color: var(--landing-text-dark); /* Black text */
-  padding: 0.8rem 2rem;
-  border-radius: 6px;
-  border: 1px solid var(--landing-text-dark); /* Black border */
-  font-size: 1rem;
-  font-weight: 500;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  padding: .7rem 1.2rem .7rem 1.35rem;
+  border-radius: 8px;
+  background: var(--landing-text-dark);
+  color: var(--landing-bg-light);
+  font-size: .92rem;
+  font-weight: 600;
+  transition: background-color .16s ease;
+}
+.enter-btn:hover { background: #343434; }
+.enter-btn svg { transition: transform .2s ease; }
+.enter-btn:hover svg { transform: translateX(2px); }
+
+.landing-section button:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 3px;
 }
 
-.enter-btn:hover {
-  background-color: var(--landing-text-dark); /* Black background on hover */
-  color: var(--landing-bg-light); /* White text on hover */
-  border-color: var(--landing-text-dark);
+@media (max-width: 480px) {
+  .hero-mood { flex-direction: column; min-height: 56px; padding-inline: .4rem; }
 }
 
-.enter-btn:active {
-  transform: translateY(1px);
-}
-
-.enter-btn:focus-visible {
-  outline: 2px solid var(--landing-text-dark);
-  outline-offset: 4px;
+@media (max-width: 350px) {
+  .hero-moods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-mood { flex-direction: row; padding-inline: .65rem; }
 }
 
 .app-container :is(a, button, input):focus-visible {
@@ -175,7 +226,8 @@ p {
 
 @media (prefers-reduced-motion: reduce) {
   html, body, #root { scroll-behavior: auto; }
-  .enter-btn, .selector-btn { transition: none; }
+  .enter-btn, .enter-btn svg, .hero-mood, .selector-btn { transition: none; }
+  .enter-btn:hover svg { transform: none; }
 }
 
 /* --- Main App Container Layout (Dark Theme) --- */
@@ -526,9 +578,6 @@ p {
 }
 
 @media (max-width: 480px) {
-  .landing-tagline { font-size: 1rem; margin-bottom: 1.5rem; }
-  .enter-btn { padding: 0.7rem 1.8rem; font-size: 0.95rem; }
-
   h1 { font-size: 1.8rem; }
   h2 { font-size: 1.2rem; }
   h3 { font-size: 0.9rem; }

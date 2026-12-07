@@ -63,9 +63,9 @@ export default function App() {
       <>
         {window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches && (
           <AnimatedCursor innerSize={8} outerSize={35} color="0, 0, 0" outerAlpha={0.3}
-            innerScale={1} outerScale={2} clickables={[".enter-btn"]} />
+            innerScale={1} outerScale={2} clickables={[".enter-btn", ".hero-mood"]} />
         )}
-        <LandingPage onEnter={() => setEntered(true)} />
+        <LandingPage mood={mood} onMoodChange={setMood} onEnter={() => setEntered(true)} />
       </>
     );
   }

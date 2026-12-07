@@ -1,10 +1,11 @@
 // client/src/components/LandingPage.jsx
 import React, { useEffect, useRef } from "react";
+import { FiArrowRight } from "react-icons/fi";
 import * as THREE from "three";
 import NET from "vanta/dist/vanta.net.min";
-// Removed: import "../styles/LandingPage.css"; // Styles now in App.css
+import MoodSelector from "./MoodSelector";
 
-export default function LandingPage({ onEnter }) {
+export default function LandingPage({ mood, onMoodChange, onEnter }) {
   const vantaRef = useRef(null);
 
   useEffect(() => {
@@ -29,11 +30,17 @@ export default function LandingPage({ onEnter }) {
   return (
     <main className="landing-section" ref={vantaRef}>
       <div className="landing-content">
-        <h1 className="landing-logo">Mood Magic</h1>
-        <p className="landing-tagline">Feel the vibe. Choose your mood.</p>
-        <button className="enter-btn" onClick={onEnter}>
-          Enter Experience
-        </button>
+        <div className="hero-intro">
+          <h1 className="landing-logo">Mood Magic</h1>
+          <p className="landing-tagline">Feel the vibe. Choose your mood.</p>
+        </div>
+        <div className="hero-actions">
+          <MoodSelector placement="hero" selectedMood={mood}
+            onSelect={(next) => onMoodChange(next === mood ? null : next)} />
+          <button type="button" className="enter-btn" onClick={onEnter}>
+            Enter Experience <FiArrowRight aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </main>
   );
