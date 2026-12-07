@@ -1,6 +1,5 @@
 // client/src/components/LandingPage.jsx
 import React, { useEffect, useRef } from "react";
-import { FiArrowRight } from "react-icons/fi";
 import * as THREE from "three";
 import NET from "vanta/dist/vanta.net.min";
 
@@ -26,21 +25,6 @@ export default function LandingPage({ onEnter }) {
     return () => effect?.destroy();
   }, []);
 
-  function moveReflection(event) {
-    if (event.pointerType !== "mouse" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const button = event.currentTarget;
-    const bounds = button.getBoundingClientRect();
-    button.style.setProperty("--reflection-x", (event.clientX - bounds.left) + "px");
-    button.style.setProperty("--reflection-y", (event.clientY - bounds.top) + "px");
-  }
-
-  function resetReflection(event) {
-    const button = event.currentTarget;
-    button.style.removeProperty("--reflection-x");
-    button.style.removeProperty("--reflection-y");
-  }
-
   return (
     <main className="landing-section" ref={vantaRef}>
       <div className="landing-content">
@@ -48,10 +32,8 @@ export default function LandingPage({ onEnter }) {
           <h1 className="landing-logo">Mood Magic</h1>
           <p className="landing-tagline">Feel the vibe. Choose your mood.</p>
         </div>
-        <button type="button" className="enter-btn" onClick={onEnter}
-          onPointerMove={moveReflection} onPointerLeave={resetReflection}>
-          <span>Enter Experience</span>
-          <span className="enter-arrow" aria-hidden="true"><FiArrowRight /></span>
+        <button type="button" className="enter-btn" onClick={onEnter}>
+          Enter Experience
         </button>
       </div>
     </main>
