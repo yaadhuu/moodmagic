@@ -145,79 +145,49 @@ p {
   text-wrap: balance;
 }
 
-.hero-actions {
-  display: grid;
-  justify-items: center;
-  gap: 1.25rem;
-  max-width: 100%;
-}
-
-.hero-moods {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .45rem;
-  width: 100%;
-}
-
-.hero-mood {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .42rem;
-  padding: .4rem .7rem;
-  border: 1px solid #aaa;
-  border-radius: 8px;
-  background: var(--landing-bg-light);
-  color: var(--landing-text-dark);
-  font-size: .82rem;
-  line-height: 1.2;
-  font-weight: 500;
-  transition: background-color .16s ease, border-color .16s ease;
-}
-
-.hero-mood svg, .enter-btn svg { flex: none; width: 1rem; height: 1rem; }
-.hero-mood svg { color: #515151; }
-.hero-mood:hover { border-color: #383838; background: #f3f3f3; }
-.hero-mood[aria-pressed="true"] {
-  border-color: var(--hero-accent);
-  background: #e7f3f0;
-  color: #124843;
-  font-weight: 600;
-}
-.hero-mood[aria-pressed="true"] svg { color: var(--hero-accent); }
-
 .enter-btn {
-  min-height: 48px;
+  --reflection-x: 28%;
+  --reflection-y: 0%;
+  min-height: 56px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .65rem;
-  padding: .7rem 1.2rem .7rem 1.35rem;
-  border-radius: 8px;
-  background: var(--landing-text-dark);
-  color: var(--landing-bg-light);
-  font-size: .92rem;
+  gap: 1rem;
+  padding: .42rem .48rem .42rem 1.2rem;
+  border: 1px solid #879f9a;
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse 5rem 2.8rem at var(--reflection-x) var(--reflection-y),
+      #fff 8%, #def6efc9 52%, transparent 100%),
+    linear-gradient(155deg, #fbfefdce 0%, #e5eeebc9 62%, #c5d9d2e8 100%);
+  box-shadow: inset 0 1px 1px #fffe, inset 0 -1px 2px #bfd4cd91, 0 5px 16px #254e4221;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  color: #172824;
+  font-size: .93rem;
   font-weight: 600;
-  transition: background-color .16s ease;
-}
-.enter-btn:hover { background: #343434; }
-.enter-btn svg { transition: transform .2s ease; }
-.enter-btn:hover svg { transform: translateX(2px); }
-
-.landing-section button:focus-visible {
-  outline: 2px solid var(--hero-accent);
-  outline-offset: 3px;
+  line-height: 1.25;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 
-@media (max-width: 480px) {
-  .hero-mood { flex-direction: column; min-height: 56px; padding-inline: .4rem; }
+.enter-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #8ea8a0;
+  border-radius: 50%;
+  background: #fff9;
+  color: var(--hero-accent);
+  transition: background-color .18s ease, transform .18s ease;
 }
 
-@media (max-width: 350px) {
-  .hero-moods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-mood { flex-direction: row; padding-inline: .65rem; }
-}
+.enter-arrow svg { width: 17px; height: 17px; }
+.enter-btn:is(:hover, :focus-visible) { border-color: var(--hero-accent); }
+.enter-btn:is(:hover, :focus-visible) .enter-arrow { background: #fff; transform: translateX(2px); }
+.enter-btn:active { transform: scale(.98); }
+.enter-btn:focus-visible { outline: 2px solid var(--hero-accent); outline-offset: 4px; }
 
 .app-container :is(a, button, input):focus-visible {
   outline: 2px solid #60cdcd;
@@ -226,8 +196,8 @@ p {
 
 @media (prefers-reduced-motion: reduce) {
   html, body, #root { scroll-behavior: auto; }
-  .enter-btn, .enter-btn svg, .hero-mood, .selector-btn { transition: none; }
-  .enter-btn:hover svg { transform: none; }
+  .enter-btn, .enter-arrow, .selector-btn { transition: none; }
+  .enter-btn:active, .enter-btn:is(:hover, :focus-visible) .enter-arrow { transform: none; }
 }
 
 /* --- Main App Container Layout (Dark Theme) --- */

@@ -3,9 +3,8 @@ import React, { useEffect, useRef } from "react";
 import { FiArrowRight } from "react-icons/fi";
 import * as THREE from "three";
 import NET from "vanta/dist/vanta.net.min";
-import MoodSelector from "./MoodSelector";
 
-export default function LandingPage({ mood, onMoodChange, onEnter }) {
+export default function LandingPage({ onEnter }) {
   const vantaRef = useRef(null);
 
   useEffect(() => {
@@ -27,6 +26,21 @@ export default function LandingPage({ mood, onMoodChange, onEnter }) {
     return () => effect?.destroy();
   }, []);
 
+  function moveReflection(event) {
+    if (event.pointerType !== "mouse" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const button = event.currentTarget;
+    const bounds = button.getBoundingClientRect();
+    button.style.setProperty("--reflection-x", (event.clientX - bounds.left) + "px");
+    button.style.setProperty("--reflection-y", (event.clientY - bounds.top) + "px");
+  }
+
+  function resetReflection(event) {
+    const button = event.currentTarget;
+    button.style.removeProperty("--reflection-x");
+    button.style.removeProperty("--reflection-y");
+  }
+
   return (
     <main className="landing-section" ref={vantaRef}>
       <div className="landing-content">
@@ -34,13 +48,11 @@ export default function LandingPage({ mood, onMoodChange, onEnter }) {
           <h1 className="landing-logo">Mood Magic</h1>
           <p className="landing-tagline">Feel the vibe. Choose your mood.</p>
         </div>
-        <div className="hero-actions">
-          <MoodSelector placement="hero" selectedMood={mood}
-            onSelect={(next) => onMoodChange(next === mood ? null : next)} />
-          <button type="button" className="enter-btn" onClick={onEnter}>
-            Enter Experience <FiArrowRight aria-hidden="true" />
-          </button>
-        </div>
+        <button type="button" className="enter-btn" onClick={onEnter}
+          onPointerMove={moveReflection} onPointerLeave={resetReflection}>
+          <span>Enter Experience</span>
+          <span className="enter-arrow" aria-hidden="true"><FiArrowRight /></span>
+        </button>
       </div>
     </main>
   );
