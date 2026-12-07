@@ -8,7 +8,6 @@ const SplitText = ({
   delay = 100,
   duration = 0.5,
   ease = "power3.out",
-  splitType = "chars", // This prop isn't fully utilized as it always splits by chars here
   from,
   to,
   onLetterAnimationComplete,
@@ -17,7 +16,7 @@ const SplitText = ({
 
   useEffect(() => {
     const letters = container.current.querySelectorAll("span");
-    gsap.fromTo(
+    const tween = gsap.fromTo(
       letters,
       from,
       {
@@ -29,7 +28,8 @@ const SplitText = ({
         onComplete: onLetterAnimationComplete,
       }
     );
-  }, []);
+    return () => tween.kill();
+  }, [delay, duration, ease, from, onLetterAnimationComplete, text, to]);
 
   return (
     <div className={className} ref={container}>

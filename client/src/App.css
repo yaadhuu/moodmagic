@@ -175,7 +175,7 @@ p {
 
 @media (prefers-reduced-motion: reduce) {
   html, body, #root { scroll-behavior: auto; }
-  .enter-btn, .selector-btn, .song-card { transition: none; }
+  .enter-btn, .selector-btn { transition: none; }
 }
 
 /* --- Main App Container Layout (Dark Theme) --- */
@@ -391,181 +391,6 @@ p {
   font-weight: 600;
 }
 
-/* Song Recommendations Section */
-.song-recommendations {
-  background-color: var(--main-bg-dark);
-  padding: 0;
-  border-radius: 0;
-  box-shadow: none;
-  width: 100%;
-  max-width: 1000px;
-  margin-top: 2rem;
-}
-
-.recommendations-title {
-  font-family: 'Playfair Display', serif; /* Consistent section title font */
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: var(--text-light);
-  margin-bottom: 1.5rem;
-  text-align: left;
-  padding-left: 0.5rem;
-}
-
-.song-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 1.5rem;
-}
-
-.song-card {
-  background-color: var(--card-bg-dark);
-  border-radius: 8px;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
-}
-
-.song-card:hover {
-  background-color: var(--sidebar-bg); /* Darker on hover */
-  transform: translateY(-3px);
-}
-
-.song-artwork {
-  width: 120px;
-  height: 120px;
-  border-radius: 4px;
-  object-fit: cover;
-  margin-bottom: 0.8rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-}
-
-.song-info {
-  width: 100%;
-}
-
-.song-title {
-  font-family: 'Poppins', sans-serif; /* Consistent with body text/buttons */
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-light);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-bottom: 0.2rem;
-}
-
-.song-artist {
-  font-family: 'Poppins', sans-serif; /* Consistent with body text/buttons */
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.no-songs-message {
-  font-family: 'Poppins', sans-serif; /* Consistent with body text */
-  color: var(--text-muted);
-  font-size: 1rem;
-  margin-top: 1rem;
-  text-align: center;
-}
-
-/* --- Music Player Bar Styles --- */
-.music-player-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background-color: var(--sidebar-bg); /* Pure black for player bar */
-  border-top: 1px solid var(--border-dark);
-  padding: 0.8rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  z-index: 1000;
-  color: var(--text-light);
-  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.5);
-}
-
-.player-details {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex: 1;
-  max-width: 250px;
-}
-
-.player-artwork {
-  width: 48px;
-  height: 48px;
-  border-radius: 4px;
-  object-fit: cover;
-}
-
-.player-info {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.player-song-title {
-  font-family: 'Poppins', sans-serif; /* Consistent with body text */
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-light);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.player-artist-name {
-  font-family: 'Poppins', sans-serif; /* Consistent with body text */
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.player-controls {
-  flex: 2;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.player-controls audio {
-  width: 100%;
-  max-width: 400px;
-  height: 35px;
-  background-color: transparent;
-}
-/* Styling native audio controls for consistency with dark theme */
-.player-controls audio::-webkit-media-controls-panel {
-  background-color: var(--card-bg-dark);
-  border-radius: 50px;
-}
-.player-controls audio::-webkit-media-controls-play-button,
-.player-controls audio::-webkit-media-controls-mute-button,
-.player-controls audio::-webkit-media-controls-volume-slider,
-.player-controls audio::-webkit-media-controls-timeline,
-.player-controls audio::-webkit-media-controls-current-time-display,
-.player-controls audio::-webkit-media-controls-time-remaining-display {
-  color: var(--accent-teal) !important; /* Force teal accent color */
-}
-.player-controls audio::-webkit-media-controls-timeline {
-  background-color: var(--border-dark);
-}
-.player-controls audio::-webkit-media-controls-volume-slider {
-  background-color: var(--border-dark);
-}
-
 /* --- Responsive Adjustments --- */
 @media (max-width: 1024px) {
   .sidebar {
@@ -615,44 +440,6 @@ p {
     font-size: 0.85rem;
   }
 
-  .song-recommendations {
-    margin-top: 1.5rem;
-  }
-  .recommendations-title {
-    font-size: 1.6rem;
-  }
-  .song-list {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 1.2rem;
-  }
-  .song-artwork {
-    width: 100px;
-    height: 100px;
-  }
-  .song-title {
-    font-size: 0.85rem;
-  }
-  .song-artist {
-    font-size: 0.75rem;
-  }
-
-  .music-player-bar {
-    padding: 0.6rem 1rem;
-    height: 60px;
-  }
-  .player-artwork {
-    width: 40px;
-    height: 40px;
-  }
-  .player-song-title {
-    font-size: 0.85rem;
-  }
-  .player-artist-name {
-    font-size: 0.7rem;
-  }
-  .player-controls audio {
-    width: 300px;
-  }
 }
 
 @media (max-width: 768px) {
@@ -736,53 +523,6 @@ p {
   .btn-group { gap: 0.5rem; }
   .selector-btn { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
 
-  .song-recommendations {
-    margin-top: 1rem;
-  }
-  .recommendations-title {
-    font-size: 1.4rem;
-  }
-  .song-list {
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-    gap: 0.8rem;
-  }
-  .song-artwork {
-    width: 90px;
-    height: 90px;
-  }
-  .song-title {
-    font-size: 0.75rem;
-  }
-  .song-artist {
-    font-size: 0.65rem;
-  }
-
-  .music-player-bar {
-    height: 60px;
-    padding: 0.5rem 1rem;
-  }
-  .player-details {
-    flex: 0 0 50%;
-    gap: 0.8rem;
-  }
-  .player-artwork {
-    width: 35px;
-    height: 35px;
-  }
-  .player-song-title {
-    font-size: 0.8rem;
-  }
-  .player-artist-name {
-    font-size: 0.65rem;
-  }
-  .player-controls {
-    flex: 0 0 50%;
-    justify-content: flex-end;
-  }
-  .player-controls audio {
-    width: 100%;
-    max-width: 180px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -801,17 +541,4 @@ p {
   .btn-group { gap: 0.4rem; }
   .selector-btn { min-height: 44px; padding: 0.45rem 0.75rem; font-size: 0.8rem; }
 
-  .song-recommendations { padding: 0.5rem; }
-  .recommendations-title { font-size: 1.2rem; margin-bottom: 1rem; }
-  .song-list { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.6rem; }
-  .song-artwork { width: 80px; height: 80px; }
-  .song-title { font-size: 0.7rem; }
-  .song-artist { font-size: 0.6rem; }
-
-  .music-player-bar { height: 50px; padding: 0.5rem; }
-  .player-details { gap: 0.5rem; }
-  .player-artwork { width: 30px; height: 30px; }
-  .player-song-title { font-size: 0.75rem; }
-  .player-artist-name { font-size: 0.6rem; }
-  .player-controls audio { max-width: 160px; height: 30px; }
 }

@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/song", "destination": "https://moodmagic.onrender.com/api/song" }
+  ]
+}

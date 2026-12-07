@@ -1,52 +1,35 @@
-// client/src/components/MusicPlayerBar.jsx
-import React, { useEffect, useRef } from "react";
-// Removed: import "../styles/MusicPlayerBar.css"; // Styles now in App.css
+import React from "react";
+import { FaExternalLinkAlt, FaMusic, FaRedo } from "react-icons/fa";
 
-export default function MusicPlayerBar({ currentSong }) {
-  const audioRef = useRef(null);
-
-  useEffect(() => {
-    if (audioRef.current) {
-      if (currentSong && currentSong.previewUrl) {
-        audioRef.current.src = currentSong.previewUrl;
-        audioRef.current.load();
-        audioRef.current.play().catch(error => {
-          console.error("Autoplay failed:", error);
-          // Autoplay might require user interaction. Consider showing a play button if it fails.
-        });
-      } else {
-        audioRef.current.pause();
-        audioRef.current.src = ""; // Clear source if no song
-      }
-    }
-  }, [currentSong]);
-
-  if (!currentSong) {
-    return (
-      <div className="music-player-bar">
-        <p className="player-message">Select a song to start playing!</p>
-      </div>
-    );
-  }
-
+export default function MusicPlayerBar({ player }) {
+  const { track, error, audioProps } = player;
   return (
-    <div className="music-player-bar">
-      <div className="player-details">
-        <img
-          src={currentSong.artworkUrl100 || 'https://placehold.co/50x50/1a1a1a/b3b3b3?text=No+Art'}
-          alt="Album Art"
-          className="player-artwork"
-        />
-        <div className="player-info">
-          <h4 className="player-song-title">{currentSong.trackName}</h4>
-          <p className="player-artist-name">{currentSong.artistName}</p>
-        </div>
-      </div>
-      <div className="player-controls">
-        <audio ref={audioRef} controls src={currentSong.previewUrl}>
-          Your browser does not support the audio element.
-        </audio>
-      </div>
-    </div>
+    <section className={"music-player-bar preview-player" + (track ? " has-track" : "")} aria-label="Preview player">
+      <audio {...audioProps} controls={Boolean(track)} aria-label="Preview playback controls" />
+      {track ? (
+        <>
+          <div className="preview-now">
+            {error ? (
+              <button className="track-icon player-toggle" onClick={() => player.toggle(track)} aria-label="Retry preview">
+                <FaRedo aria-hidden="true" />
+              </button>
+            ) : (
+              <span className="preview-art" aria-hidden="true"><FaMusic /></span>
+            )}
+            <span className="preview-copy" aria-live="polite">
+              <strong title={track.trackName}>{track.trackName}</strong>
+              <small title={track.artistName}>{track.artistName}</small>
+            </span>
+          </div>
+          <div className="player-source">
+            <a className="store-link" href={track.trackViewUrl}>
+              Apple Music <FaExternalLinkAlt size={11} aria-hidden="true" />
+            </a>
+            <small>Preview courtesy of iTunes</small>
+          </div>
+          {error && <p className="preview-error" role="status">{error}</p>}
+        </>
+      ) : <p className="player-message"><FaMusic aria-hidden="true" /> Choose a track to preview it.</p>}
+    </section>
   );
 }
