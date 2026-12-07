@@ -1,0 +1,6 @@
+.env*
+client/.env*
+.vercel/
+client/.vercel/
+client/node_modules/
+client/dist/

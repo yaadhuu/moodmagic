@@ -1,44 +1,32 @@
-<h1 align="center">🎧 MoodMagic – Your Mood-Based Music Companion 🎧</h1>
+# MoodMagic
 
-<p align="center">
-  <a href="https://moodmagic.vercel.app" target="_blank">
-    <img src="https://img.shields.io/badge/Live-Demo-success?style=for-the-badge&logo=vercel" alt="Live Demo"/>
-  </a>
-  <img src="https://img.shields.io/badge/Status-Deployed-brightgreen?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Built%20With-React%20%7C%20Express%20%7C%20Vite-blueviolet?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Design-Spotify%20Inspired-1DB954?style=for-the-badge"/>
-</p>
+MoodMagic is a mood-based listening app with full-length instrumental mixes. Pick a mood, choose whether to match or lift it, and play the mix. Search the active mix by title, artist, or genre and save favorite tracks in the current browser.
 
-<p align="center">
-  <em>A beautifully designed app that plays music based on your mood and intention. Pick your vibe, match or uplift it, and let the music flow 🎵</em>
-</p>
+## Local development
 
----
+Use Node.js 22.12 or later.
 
-## 🌟 Features
+```sh
+cd client
+npm ci
+npm run dev
+```
 
-- 🎭 Select your **mood** (e.g., Happy, Sad, Calm, Energetic)
-- 💡 Choose an **intent** – Match your mood or Uplift it
-- 🎶 Enjoy curated tracks via an elegant **music player**
-- 🖱️ Interactive UI with animated cursors and hover effects
-- 🎨 Spotify-style **light theme** design using custom CSS
-- 🔄 Smooth scroll transition between landing and main page
-- 🚀 Hosted on **Vercel** for blazing-fast access
+The production checks are available from the same directory.
 
----
+```sh
+npm run lint
+npm test
+npm run build
+npm run preview
+```
 
-## 🔗 Live Demo
+## Deploy
 
-➡️ [Click here to try it now!](https://moodmagic.vercel.app)
+The app builds to static files in `client/dist`. The existing Vercel project uses the **Vite** preset, `client` as its root directory, `npm run build` as its build command, and `dist` as its output directory. No API keys, backend service, or environment variables are required. Deploy the repository root when using the linked project's CLI so Vercel can apply its `client` root setting.
 
----
+## Music credits
 
-## 🛠️ Tech Stack
+All included recordings are by [Kevin MacLeod (Incompetech)](https://incompetech.com/music/royalty-free/full_list.html), licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). The audio was re-encoded as web-ready MP3s. No compositional edits were made.
 
-| Frontend             | Backend               | UI/UX                     |
-|----------------------|------------------------|----------------------------|
-| React + Vite         | Express.js + Node.js   | Vanta.NET + CSS Animations |
-| HTML5 + JS           | REST API (local)       | Spotify-Inspired Layout     |
-
-
- 
+Tracks used are Carefree, Sunshine (version 2), Inspired, Snowdrop, Clean Soul, Electrodoodle, Blippy Trance, Chill, Wallpaper, and Dream Culture.
