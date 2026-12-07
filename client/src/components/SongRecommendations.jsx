@@ -1,5 +1,6 @@
 import React from "react";
-import { FaHeart, FaMusic, FaPause, FaPlay, FaRegHeart } from "react-icons/fa";
+import { FaHeart, FaPause, FaPlay, FaRegHeart } from "react-icons/fa";
+import TrackArtwork from "./TrackArtwork";
 
 export default function SongRecommendations({ tracks, saved, player, onSave }) {
   const savedIds = new Set(saved.map((track) => track.trackId));
@@ -11,19 +12,17 @@ export default function SongRecommendations({ tracks, saved, player, onSave }) {
           const isPlaying = active && player.playing;
           const isSaved = savedIds.has(track.trackId);
           return (
-            <li className="preview-track" key={track.trackId}>
+            <li className="preview-track" key={track.trackId} data-playing={isPlaying ? "true" : undefined}>
               <button className="preview-select" onClick={() => player.toggle(track)}
                 aria-label={(isPlaying ? "Pause " : "Preview ") + track.trackName}>
-                <span className="preview-art" aria-hidden="true">
-                  <FaMusic />
-                  {track.artworkUrl100 && <img alt="" loading="lazy" src={track.artworkUrl100}
-                    onError={(event) => { event.currentTarget.hidden = true; }} />}
+                <span className="album-cover">
+                  <TrackArtwork track={track} large />
+                  <span className="preview-control" aria-hidden="true">{isPlaying ? <FaPause /> : <FaPlay />}</span>
                 </span>
                 <span className="preview-copy">
                   <strong title={track.trackName}>{track.trackName}</strong>
                   <small title={track.artistName}>{track.artistName}</small>
                 </span>
-                <span className="preview-control" aria-hidden="true">{isPlaying ? <FaPause /> : <FaPlay />}</span>
               </button>
               <button className="track-icon save-track" aria-label={"Save " + track.trackName}
                 aria-pressed={isSaved} onClick={() => onSave(track)}>
