@@ -11,6 +11,7 @@ export default function MoodSelector({ onSelect, selectedMood }) {
         <button
           key={m}
           onClick={() => onSelect(m)}
+          aria-pressed={selectedMood === m}
           className={`selector-btn ${selectedMood === m ? "selected" : ""}`}
         >
           {m}

@@ -14,7 +14,7 @@ export default function MoodPage({
   onSelectSong,
 }) {
   return (
-    <div className="mood-page-content">
+    <div className="mood-page-content" id="moods" tabIndex={-1}>
       {/* Selector Section: Mood and Intent side-by-side */}
       <div className="selector-section-wrapper">
         {/* Mood Selector Card */}

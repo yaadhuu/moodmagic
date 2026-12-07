@@ -11,6 +11,7 @@ export default function IntentSelector({ onSelect, selectedIntent }) {
         <button
           key={intent}
           onClick={() => onSelect(intent)}
+          aria-pressed={selectedIntent === intent}
           className={`selector-btn ${selectedIntent === intent ? "selected" : ""}`}
         >
           {intent}

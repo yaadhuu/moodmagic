@@ -8,6 +8,8 @@ export default function LandingPage({ onEnter }) {
   const vantaRef = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     // Vanta.js setup for a white background, black net
     const effect = NET({
       el: vantaRef.current,
@@ -25,7 +27,7 @@ export default function LandingPage({ onEnter }) {
   }, []);
 
   return (
-    <div className="landing-section" ref={vantaRef}>
+    <main className="landing-section" ref={vantaRef}>
       <div className="landing-content">
         <h1 className="landing-logo">Mood Magic</h1>
         <p className="landing-tagline">Feel the vibe. Choose your mood.</p>
@@ -33,6 +35,6 @@ export default function LandingPage({ onEnter }) {
           Enter Experience
         </button>
       </div>
-    </div>
+    </main>
   );
 }

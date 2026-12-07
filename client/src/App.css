@@ -98,13 +98,18 @@ p {
 
 /* --- Landing Page Styles (White Background with Black Text/Elements) --- */
 .landing-section {
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   position: relative;
   background-color: var(--landing-bg-light); /* White background */
+}
+
+.landing-section .vanta-canvas {
+  mask-image: radial-gradient(ellipse 17rem 9rem at center, transparent 52%, black 100%);
 }
 
 .landing-content {
@@ -119,10 +124,12 @@ p {
 
 .landing-logo {
   font-family: 'Playfair Display', serif;
-  font-size: 4rem;
+  font-size: clamp(2.65rem, 11vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   font-weight: 700;
   color: var(--landing-text-dark); /* Black text on white background */
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.85rem;
 }
 
 .landing-tagline {
@@ -135,7 +142,8 @@ p {
 }
 
 .enter-btn {
-  background-color: transparent; /* Transparent button */
+  min-height: 48px;
+  background-color: var(--landing-bg-light);
   color: var(--landing-text-dark); /* Black text */
   padding: 0.8rem 2rem;
   border-radius: 6px;
@@ -153,6 +161,21 @@ p {
 
 .enter-btn:active {
   transform: translateY(1px);
+}
+
+.enter-btn:focus-visible {
+  outline: 2px solid var(--landing-text-dark);
+  outline-offset: 4px;
+}
+
+.app-container :is(a, button, input):focus-visible {
+  outline: 2px solid #60cdcd;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body, #root { scroll-behavior: auto; }
+  .enter-btn, .selector-btn, .song-card { transition: none; }
 }
 
 /* --- Main App Container Layout (Dark Theme) --- */
@@ -231,8 +254,7 @@ p {
   flex-direction: column;
   background-color: var(--main-bg-dark); /* Dark background for content */
   color: var(--text-light);
-  overflow-y: auto;
-  padding-top: 70px; /* Space for fixed TopBar */
+  min-width: 0;
   margin-left: 260px; /* Offset for fixed sidebar */
 }
 
@@ -240,23 +262,34 @@ p {
 .top-bar {
   position: sticky;
   top: 0;
-  width: calc(100% - 260px);
-  height: 70px;
+  width: 100%;
+  min-height: 88px;
   background-color: var(--sidebar-bg); /* Pure black for top bar */
   border-bottom: 1px solid var(--border-dark);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.5rem;
-  z-index: 999;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-  margin-left: 260px;
+  gap: 1rem;
+  padding: 0.85rem 2rem;
+  z-index: 149;
   box-sizing: border-box;
 }
 
+.top-bar h1 {
+  font-size: clamp(1.85rem, 4vw, 2.65rem);
+  line-height: 1.15;
+}
+
+.top-bar p {
+  margin-top: 0.3rem;
+}
+
+#moods {
+  scroll-margin-top: 7rem;
+}
+
 .search-container {
-  position: relative;
-  width: 250px;
+  width: min(100%, 250px);
 }
 
 .search-input {
@@ -554,14 +587,10 @@ p {
 
   .main-content-area {
     margin-left: 220px;
-    padding-top: 60px;
   }
 
   .top-bar {
-    width: calc(100% - 220px);
-    height: 60px;
-    padding: 0 1rem;
-    margin-left: 220px;
+    padding-inline: 1.5rem;
   }
   .search-container {
     width: 200px;
@@ -674,11 +703,9 @@ p {
     width: 100%;
     margin-left: 0;
     padding: 1rem 1.5rem;
-    height: auto;
-    border-bottom: none;
-    box-shadow: none;
-    flex-direction: column; /* Stack search */
-    gap: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
   }
   .search-container {
     width: 100%;
@@ -706,7 +733,7 @@ p {
     font-size: 1.2rem;
     margin-bottom: 1rem;
   }
-  .selector-btn-group { gap: 0.5rem; }
+  .btn-group { gap: 0.5rem; }
   .selector-btn { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
 
   .song-recommendations {
@@ -759,7 +786,6 @@ p {
 }
 
 @media (max-width: 480px) {
-  .landing-logo { font-size: 3.5rem; }
   .landing-tagline { font-size: 1rem; margin-bottom: 1.5rem; }
   .enter-btn { padding: 0.7rem 1.8rem; font-size: 0.95rem; }
 
@@ -772,8 +798,8 @@ p {
 
   .selector-component { padding: 0.6rem; }
   .selector-component h2 { font-size: 1rem; margin-bottom: 0.8rem; }
-  .selector-btn-group { gap: 0.4rem; }
-  .selector-btn { padding: 0.4rem 0.7rem; font-size: 0.7rem; }
+  .btn-group { gap: 0.4rem; }
+  .selector-btn { min-height: 44px; padding: 0.45rem 0.75rem; font-size: 0.8rem; }
 
   .song-recommendations { padding: 0.5rem; }
   .recommendations-title { font-size: 1.2rem; margin-bottom: 1rem; }

@@ -25,6 +25,7 @@ export default function App() {
 
   const handleEnter = () => {
     setEntered(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setTimeout(() => {
       scroller.scrollTo("mood-magic-app-section", {
         duration: 1000,
@@ -74,15 +75,15 @@ export default function App() {
 
   return (
     <>
-      <AnimatedCursor
+      {!entered && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && <AnimatedCursor
         innerSize={8}
         outerSize={35}
         color="0, 0, 0" // Black cursor for white landing page
         outerAlpha={0.3}
         innerScale={1}
         outerScale={2}
-        clickables={["button", ".song-card", "input[type='text']"]}
-      />
+        clickables={[".enter-btn"]}
+      />}
 
       <Element name="landing">
         {!entered && <LandingPage onEnter={handleEnter} />}
@@ -91,7 +92,7 @@ export default function App() {
       {entered && (
         <Element name="mood-magic-app-section" className="app-container">
           <Sidebar />
-          <div className="main-content-area">
+          <main className="main-content-area">
             <TopBar onSearchChange={handleSearchChange} />
             <MoodPage
               mood={mood}
@@ -101,7 +102,7 @@ export default function App() {
               recommendedSongs={filteredSongs}
               onSelectSong={setCurrentSong} // Pass function to set current song for playback
             />
-          </div>
+          </main>
           <MusicPlayerBar currentSong={currentSong} />
         </Element>
       )}
